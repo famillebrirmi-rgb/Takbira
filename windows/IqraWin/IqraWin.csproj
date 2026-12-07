@@ -1,0 +1,48 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Takbira pour Windows : une fenêtre .NET Framework 4.8 (inclus dans Windows 10 et 11)
+       qui affiche l'appli avec Microsoft Edge WebView2 (préinstallé sur Windows 10 et 11). -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <LangVersion>7.3</LangVersion>
+    <AssemblyName>Takbira</AssemblyName>
+    <RootNamespace>IqraWin</RootNamespace>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- Appli 32 bits : le kit .NET Framework ne copie que le chargeur WebView2 32 bits ;
+         une appli 64 bits plante alors avec « format incorrect » (0x8007000B).
+         Le 32 bits tourne sur tous les Windows 10/11 (x64 et ARM compris). -->
+    <PlatformTarget>x86</PlatformTarget>
+    <Product>Takbira</Product>
+    <AssemblyTitle>Takbira — le Coran en phonétique</AssemblyTitle>
+    <Description>Takbira — le Coran en phonétique française</Description>
+    <Company>Takbira</Company>
+    <Copyright>© 2026 Takbira. Tous droits réservés.</Copyright>
+    <!-- Remplacés par la CI (-p:Version=… -p:InformationalVersion=…) -->
+    <Version>26.2.0</Version>
+    <InformationalVersion>V2 26.02.00</InformationalVersion>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <!-- Pas de fichier de débogage livré -->
+    <DebugType>none</DebugType>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <SatelliteResourceLanguages>fr</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2903.40" />
+    <!-- Permet de compiler sans le pack de ciblage .NET Framework installé -->
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <Reference Include="System.Net.Http" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Générés par tools/seal_windows.mjs avant la compilation -->
+    <EmbeddedResource Include="page.bin" LogicalName="page.bin" />
+    <EmbeddedResource Include="fonts\*.woff2" LogicalName="fonts/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="bridge.js" LogicalName="bridge.js" />
+    <EmbeddedResource Include="app.ico" LogicalName="app.ico" />
+  </ItemGroup>
+
+</Project>

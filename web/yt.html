@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex">
+<title>Takbira — lecteur vidéo</title>
+<!--
+  Relais YouTube de Takbira (V2 26.02.00).
+  Depuis 2025, YouTube refuse les lecteurs intégrés dans une page qui n'envoie pas d'adresse d'origine
+  (« Erreur 153 ») : c'est le cas de Takbira ouvert comme fichier local ou dans l'appli iPhone.
+  Cette page, servie en https, intègre la vidéo à leur place et relaie les messages du lecteur.
+-->
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden }
+  iframe { border: 0; width: 100%; height: 100%; display: block }
+  p { color: #ccc; font: 15px/1.5 system-ui, sans-serif; text-align: center; padding: 20px }
+</style>
+</head>
+<body>
+<iframe id="f" title="Vidéo" allow="autoplay; encrypted-media; picture-in-picture; fullscreen; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+<script>
+(function () {
+  var q = new URLSearchParams(location.hash.slice(1) || location.search.slice(1));
+  var id = q.get('v') || '';
+  var f = document.getElementById('f');
+  if (!/^[\w-]{11}$/.test(id)) { f.remove(); document.body.innerHTML = '<p>Vidéo introuvable.</p>'; return; }
+  var start = Math.max(0, parseInt(q.get('start') || '0', 10) || 0);
+  var p = new URLSearchParams({ enablejsapi: '1', playsinline: '1', rel: '0', iv_load_policy: '3',
+    autoplay: q.get('autoplay') === '1' ? '1' : '0', start: String(start), origin: location.origin });
+  /* V2 26.01 : interface et sous-titres dans la langue de l'appli (ex. hl=fr) */
+  var hl = q.get('hl') || '';
+  if (/^[a-z]{2}(-[A-Z]{2})?$/.test(hl)) { p.set('hl', hl); p.set('cc_lang_pref', hl.slice(0, 2)); }
+  var YT = 'https://www.youtube-nocookie.com';
+  f.src = YT + '/embed/' + id + '?' + p.toString();
+  window.addEventListener('message', function (e) {
+    if (e.source === f.contentWindow) {
+      if (window.parent !== window) window.parent.postMessage(e.data, '*');
+    } else if (e.source === window.parent && typeof e.data === 'string' && e.data.length < 4000) {
+      try { f.contentWindow.postMessage(e.data, YT); } catch (_) {}
+    }
+  });
+})();
+</script>
+</body>
+</html>
