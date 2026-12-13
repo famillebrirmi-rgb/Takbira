@@ -112,6 +112,13 @@ class MainActivity : ComponentActivity(), TextToSpeech.OnInitListener {
         fileCallback = null
     }
 
+    // V2 27 : Bibliothèque PDF / DOC / DOCX (import, conversion et rendu des pages hors du fil principal)
+    private val biblioLazy = lazy { Biblio(this) { j -> js("window.__bib && __bib(" + JSONObject.quote(j) + ")") } }
+    private val biblio by biblioLazy
+    private val pickBiblio = registerForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris ->
+        biblio.importUris(uris)
+    }
+
     private var askedNotif = false
     private val askNotif = registerForActivityResult(ActivityResultContracts.RequestPermission()) { }
 
@@ -207,7 +214,7 @@ class MainActivity : ComponentActivity(), TextToSpeech.OnInitListener {
 
         web.webViewClient = object : WebViewClient() {
             override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? =
-                rangeOffline(request) ?: loader.shouldInterceptRequest(request.url)
+                rangeOffline(request) ?: biblioPage(request) ?: loader.shouldInterceptRequest(request.url)
 
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
                 val url = request.url
@@ -335,6 +342,18 @@ class MainActivity : ComponentActivity(), TextToSpeech.OnInitListener {
 
     private fun js(code: String) { web.post { web.evaluateJavascript(code, null) } }
 
+    /** V2 27 : pages PDF de la Bibliothèque, dessinées à la demande (appelé hors du fil principal). */
+    private fun biblioPage(req: WebResourceRequest): WebResourceResponse? {
+        val u = req.url
+        if (u.host != "appassets.androidplatform.net" || u.path?.startsWith("/biblio/") != true) return null
+        return biblio.serve(u)
+    }
+
+    override fun onTrimMemory(level: Int) {
+        super.onTrimMemory(level)
+        if (biblioLazy.isInitialized()) biblio.trim()
+    }
+
     override fun onPause() { super.onPause(); web.evaluateJavascript("window.noteFlush && noteFlush()", null) }
 
     override fun onDestroy() {
@@ -343,6 +362,7 @@ class MainActivity : ComponentActivity(), TextToSpeech.OnInitListener {
         jobs.values.forEach { it.set(true) }
         pool.shutdownNow()
         netPool.shutdownNow()
+        if (biblioLazy.isInitialized()) biblio.shutdown()
         tts?.stop(); tts?.shutdown()
         web.destroy()
         super.onDestroy()
@@ -720,6 +740,32 @@ class MainActivity : ComponentActivity(), TextToSpeech.OnInitListener {
             val cm = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
             cm.setPrimaryClip(ClipData.newPlainText("Takbira", text))
         }
+
+        // ---- V2 27 : Bibliothèque PDF / DOC / DOCX ----
+        @JavascriptInterface
+        fun bibPick() {
+            runOnUiThread {
+                try {
+                    pickBiblio.launch(arrayOf("application/pdf", "application/msword",
+                        "application/vnd.openxmlformats-officedocument.wordprocessingml.document"))
+                } catch (_: Exception) { js("window.__bib && __bib('{\"ev\":\"nopicker\"}')") }
+            }
+        }
+
+        @JavascriptInterface
+        fun bibText(id: String): String = biblio.text(id)
+
+        @JavascriptInterface
+        fun bibPresent(idsJson: String): String = biblio.present(idsJson)
+
+        @JavascriptInterface
+        fun bibDelete(id: String): Boolean = biblio.delete(id)
+
+        @JavascriptInterface
+        fun bibClose() { if (biblioLazy.isInitialized()) biblio.close() }
+
+        @JavascriptInterface
+        fun bibUsage(): Double = biblio.usage().toDouble()
 
         @JavascriptInterface
         fun share(text: String) {

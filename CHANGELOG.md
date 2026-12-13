@@ -1,3 +1,12 @@
+## Nouveautés de la prochaine version — 📚 Bibliothèque PDF et liseuse (Android)
+
+- **Nouvel écran « 📚 Bibliothèque »** (Explorer › Bibliothèque) : ajoute tes **PDF**, **DOCX** et **DOC** avec le sélecteur de fichiers d'Android. Chaque document affiche son titre, son format, sa progression (page X / Y et %) et son statut : 📘 À lire, 📖 En cours, ✅ Terminé, 🔁 À revoir. Recherche, tri (récents, ajout, titre, progression) et suppression.
+- **Liseuse façon Kindle** : fonds Clair, Sépia, Sombre et Contraste élevé ; tap au centre pour masquer ou afficher les barres, tap à gauche ou à droite (ou glisser, ou boutons ‹ ›) pour tourner la page ; curseur de page, reprise automatique à la dernière page lue, **signets** nommables, confort des yeux (luminosité atténuée), taille du texte et interligne pour les documents Word.
+- **PDF** dessinés par Android (PdfRenderer) en arrière-plan, pages gardées en cache, tout est refermé en quittant la liseuse.
+- **Word** : les DOCX sont convertis en texte (titres, paragraphes, listes, tableaux simplifiés). Les images ne sont pas reprises et l'appli le signale (« converti partiellement »). Les anciens .doc ne sont récupérés qu'en partie, avec un message clair.
+- **Réglages de Takbira repris** : thème Contraste → liseuse en Contraste élevé, 🌙 Serein → aucune animation, Grandes zones de toucher → boutons plus grands, 🧒 Mode enfant → ajout et suppression masqués.
+- **Sauvegarde** : la liste, la progression et les signets font partie de la sauvegarde Takbira. Les fichiers restent sur l'appareil : après une restauration, un document absent s'affiche « 📂 Fichier à réimporter » et retrouve sa progression dès qu'on réimporte le même fichier.
+
 ## Nouveautés de la V2 26.02.00 — des vidéos pour toute la famille
 
 ### ▶ Regarder à la suite, et reprendre

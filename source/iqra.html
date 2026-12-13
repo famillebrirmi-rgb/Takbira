@@ -1502,6 +1502,73 @@ html.tv #toTop{display:none}
   .vdstage{margin:0;border-radius:14px;overflow:hidden;top:8px}
 }
 body.calm .vdth,body.calm .vdchip{transition:none}
+/* V2 27 — Bibliothèque PDF / DOC / DOCX + liseuse */
+#biblioBody{max-width:880px;margin:0 auto;padding:10px 14px 30px}
+.bbnote{font-size:.86rem;line-height:1.55;margin-bottom:10px}
+.bbtools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.bbtools .btn{flex:none}
+.bbq{flex:1;min-width:180px;padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--text);font:inherit;outline:none}
+.bbq:focus{border-color:var(--gold)}
+.bbsort{display:flex;align-items:center;gap:8px;margin:6px 0 12px;font-size:.84rem}
+.bblist{display:flex;flex-direction:column;gap:8px}
+.bbitem{display:flex;align-items:stretch;gap:6px;background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:var(--r)}
+.bbitem.miss{opacity:.7;border-style:dashed}
+.bbopen{flex:1;display:flex;gap:12px;align-items:center;text-align:left;padding:12px;min-width:0}
+.bbfmt{flex:none;width:46px;height:58px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:800;letter-spacing:.5px;color:#fff;background:#b7443a;box-shadow:inset 0 -8px 0 rgba(0,0,0,.15)}
+.bbf-docx,.bbf-doc{background:#2f5fa8}
+.bbtx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.bbtx b{font-weight:600;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.bbtx small{color:var(--muted);font-size:.78rem}
+.bbtx .bprog{display:block;height:5px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:4px}
+.bbtx .bprog i{display:block;height:100%;background:var(--gold)}
+.bbst{flex:none;width:74px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:1.2rem;border-left:1px solid var(--line)}
+.bbst small{font-size:.66rem;color:var(--muted);text-align:center;line-height:1.1}
+.bbfoot{font-size:.78rem;margin-top:14px;line-height:1.5}
+.bbmsgs p{margin:0 0 8px;font-size:.88rem;line-height:1.5}
+.bbmk{display:flex;align-items:center;gap:4px}.bbmk .srow{flex:1}
+/* Liseuse plein écran */
+html.bbopen,html.bbopen body{overflow:hidden}
+.bbR{position:fixed;top:0;left:0;right:0;bottom:0;z-index:57;display:flex;flex-direction:column;--pg:#fff;--ink:#1b1b1b;--bar:rgba(250,250,250,.96);--barink:#222;--acc:#8a6d3b;background:var(--pg);color:var(--ink);padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.bbt-sepia{--pg:#f4ecd8;--ink:#5b4636;--bar:rgba(236,224,198,.97);--barink:#4a3828;--acc:#8a5a2b}
+.bbt-sombre{--pg:#121212;--ink:#d8d8d8;--bar:rgba(30,30,30,.97);--barink:#e6e6e6;--acc:#dcc49a}
+.bbt-contraste{--pg:#000;--ink:#fff;--bar:#000;--barink:#fff;--acc:#ffe14d}
+.bbt-contraste .bbtop,.bbt-contraste .bbbot{border-color:#fff}
+.bbtop,.bbbot{position:absolute;left:0;right:0;z-index:2;display:flex;align-items:center;gap:6px;padding:6px 8px;background:var(--bar);color:var(--barink);transition:transform .2s ease,opacity .2s ease}
+.bbtop{top:0;border-bottom:1px solid rgba(128,128,128,.25);padding-top:calc(6px + env(safe-area-inset-top))}
+.bbbot{bottom:0;border-top:1px solid rgba(128,128,128,.25);padding-bottom:calc(6px + env(safe-area-inset-bottom))}
+.bbtop button,.bbbot button{min-width:44px;min-height:44px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;font-size:1.15rem;color:inherit}
+.bbbot button{font-size:1.8rem;line-height:1}
+.bbtop .ic{width:24px;height:24px}
+.bbtt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;font-size:.95rem}
+.bbpos{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
+.bbpos input{width:100%;accent-color:var(--acc)}
+.bbpos small{font-size:.8rem;opacity:.85}
+.bbR.nobars .bbtop{transform:translateY(-100%);opacity:0;pointer-events:none}
+.bbR.nobars .bbbot{transform:translateY(100%);opacity:0;pointer-events:none}
+.bbstage{flex:1;position:relative;overflow:auto;-webkit-overflow-scrolling:touch;padding:62px 0 74px;touch-action:pan-y pinch-zoom}
+.bbR.nobars .bbstage.pdf{padding:0}
+.bbstage.pdf{display:flex;justify-content:center;align-items:flex-start}
+.bbstage.pdf.fit-page{align-items:center;overflow:hidden}
+.bbimg{display:block;width:100%;height:auto;background:#fff}
+.fit-page .bbimg{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain}
+.bbt-sepia .bbimg{filter:sepia(.45) brightness(.97);mix-blend-mode:multiply}
+.bbt-sombre .bbimg{filter:invert(.92) hue-rotate(180deg)}
+.bbt-contraste .bbimg{filter:grayscale(1) invert(1) contrast(1.6)}
+.bbload{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:2rem;opacity:.6}
+.bberr{margin:auto;padding:40px 24px;text-align:center}.bberr p{margin-bottom:12px}
+.bbstage.txt{overflow:hidden;display:flex;flex-direction:column}
+.bbwarn{margin:6px 16px 0;padding:8px 12px;border-radius:10px;font-size:.8rem;background:rgba(255,190,60,.18);color:var(--ink)}
+.bbcols{flex:1;overflow:hidden;position:relative;margin:12px 22px}
+.bbtext{width:100%;padding:0;column-fill:auto;font-family:'Literata','Georgia',serif;color:var(--ink);will-change:transform}
+.bbtext p{margin:0 0 .8em;text-align:justify;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+.bbtext .bbh{margin:.6em 0 .5em;font-family:'Fraunces',serif;line-height:1.25;color:var(--ink);break-after:avoid}
+.bbtext h3.bbh{font-size:1.45em}.bbtext h4.bbh{font-size:1.22em}.bbtext h5.bbh,.bbtext h6.bbh{font-size:1.08em}
+.bbtext .bbli{padding-left:1em;text-indent:-1em;text-align:left}
+.bbtext .bbrow{font-size:.9em;text-align:left;border-bottom:1px dashed rgba(128,128,128,.4);padding-bottom:.3em}
+.bbdim{position:absolute;top:0;left:0;right:0;bottom:0;background:#000;pointer-events:none;z-index:1}
+body.bigtap .bbtop button,body.bigtap .bbbot button{min-width:56px;min-height:56px}
+body.bigtap .bbst{width:86px}
+body.calm .bbR *,html[data-fx="none"] .bbR *{transition:none!important;animation:none!important}
 </style>
 </head>
 <body data-mem="0">
@@ -1531,6 +1598,7 @@ body.calm .vdth,body.calm .vdchip{transition:none}
   <button data-tab="hajj"><span class="ni">🕋</span>Hajj</button>
   <button data-tab="zakat"><span class="ni">⚖️</span>Zakât</button>
   <button data-tab="notes"><span class="ni">📝</span>Notes</button>
+  <button data-tab="biblio"><span class="ni">📚</span>Bibliothèque</button>
   <button data-tab="stats"><span class="ni">👤</span>Moi</button>
   <button data-tab="settings"><span class="ni">⚙️</span>Réglages</button>
 </nav>
@@ -1603,6 +1671,7 @@ body.calm .vdth,body.calm .vdchip{transition:none}
 
 <!-- LECTEUR (listes de lecture) -->
 <section class="view hidden" id="v-pl"><div id="plBody"></div></section>
+<section class="view hidden" id="v-biblio"><div class="subnav"><button class="crumb" data-go="explore"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg>Explorer</button></div><div id="biblioBody"></div></section>
 <section class="view hidden" id="v-video"><div class="subnav"><button class="crumb" data-go="explore"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg>Explorer</button></div><div id="videoBody"></div></section>
 
 <!-- Lecteur -->
@@ -3645,7 +3714,7 @@ const AR_FONTS = {
   sch:   {t:'Scheherazade (très lisible)', f:"'Scheherazade New',serif"},
   naskh: {t:'Noto Naskh (moderne)', f:"'Noto Naskh Arabic',serif"},
 };
-const START_TABS = [['home',"🏠 Aujourd'hui"],['explore','🧭 Explorer'],['pray','🕌 Prière'],['learn','📖 Coran'],['adhkar','🤲 Adhkar'],['asma','✨ 99 Noms'],['hadith','📜 Hadith'],['arabe','🌱 Arabe'],['ecr','✍️ Écriture'],['notes','📝 Notes'],['stats','👤 Moi']];
+const START_TABS = [['home',"🏠 Aujourd'hui"],['explore','🧭 Explorer'],['pray','🕌 Prière'],['learn','📖 Coran'],['adhkar','🤲 Adhkar'],['asma','✨ 99 Noms'],['hadith','📜 Hadith'],['arabe','🌱 Arabe'],['ecr','✍️ Écriture'],['notes','📝 Notes'],['biblio','📚 Bibliothèque'],['stats','👤 Moi']];
 
 const isLight = () => !!(THEMES.find(t=>t.k===S.theme)||{}).light;
 function applySettings(){
@@ -5708,7 +5777,7 @@ function ecrHomeCard(){
 const BN_TABS = [['home','today',"Aujourd'hui"],['learn','quran','Coran'],['pray','mosque','Prière'],['explore','grid','Explorer'],['me','me','Moi']];
 const BN_ROOT = {home:'home', learn:'learn', pray:'pray', explore:'explore', me:'stats'};
 const BN_OF = {home:'home', review:'home', learn:'learn', quiz:'learn', pray:'pray', adhkar:'pray',
-  explore:'explore', asma:'explore', hadith:'explore', hdj:'explore', arabe:'explore', ecr:'explore', notes:'explore', recit:'explore', tafsir:'explore', invoc:'explore', vocab:'explore', tasbih:'explore', zakat:'explore', hajj:'explore', jeux:'explore', pl:'explore', lire:'explore', video:'explore',
+  explore:'explore', asma:'explore', hadith:'explore', hdj:'explore', arabe:'explore', ecr:'explore', notes:'explore', recit:'explore', tafsir:'explore', invoc:'explore', vocab:'explore', tasbih:'explore', zakat:'explore', hajj:'explore', jeux:'explore', pl:'explore', lire:'explore', video:'explore', biblio:'explore',
   stats:'me', settings:'me'};
 const BN = {cur:'home', last:{}};
 const icon = (n, cls='ic') => `<svg class="${cls}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
@@ -5815,6 +5884,7 @@ function renderExplore(){
     ${card('vocab','voc','Vocabulaire du Coran','Les mots les plus fréquents, verbes, outils et exercices', '', 'big')}
     ${card('pl','plist','Lecteur', (()=>{ try{ const q = PLD().q.length; return PL.on ? '▶ Liste en cours' : q ? `${q} piste${q>1?'s':''} dans la file` : 'Listes de lecture, comme VLC'; }catch(e){ return 'Listes de lecture'; } })())}
     ${card('video','video','Vidéos', (()=>{ try{ const s = vdStats(); return s.n ? `${s.n} vidéo${s.n>1?'s':''}${VDD().cols.length ? ` · ${VDD().cols.length} collection${VDD().cols.length>1?'s':''}` : ''}` : 'Ta vidéothèque : YouTube, fichiers, collections'; }catch(e){ return 'Ta vidéothèque'; } })(), '', 'big')}
+    ${card('biblio','shelf','Bibliothèque', (()=>{ try{ const it = Object.values(BBD().items); const c = it.filter(x=>bbStatus(x)==='cur').length; return it.length ? `${it.length} document${it.length>1?'s':''}${c ? ` · ${c} en cours` : ''}` : 'PDF et Word, en mode liseuse'; }catch(e){ return 'PDF et Word, en mode liseuse'; } })())}
     ${card('adhkar','hands','Adhkar', ad)}
     ${card('ecr','pen','Écriture', `Lettre ${ECR.indexOf(eL)+1} · ${esc(eL.n)}`)}
     ${card('arabe','lang','Arabe', `${roots}/${ROOTS.length} racines`)}
@@ -5854,6 +5924,7 @@ document.body.insertAdjacentHTML('afterbegin', `<svg width="0" height="0" style=
 <symbol id="i-tafsir" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h10.5a3 3 0 0 1 3 3v12H8a3 3 0 0 1-3-3z" style="fill:currentColor;fill-opacity:.14"/><path d="M5 16.500a3 3 0 0 1 3-3h10.500M9 8.500h6"/><circle cx="17.500" cy="6.500" r="3.200" style="fill:currentColor;fill-opacity:.25"/><path d="M19.800 8.800 22 11"/></g></symbol>
 <symbol id="i-mic" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3" style="fill:currentColor;fill-opacity:.2"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M8.5 21h7"/></g></symbol>
 <symbol id="i-coins" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><ellipse cx="9.5" cy="8" rx="6" ry="3" style="fill:currentColor;fill-opacity:.14"/><path d="M3.5 8v4c0 1.7 2.7 3 6 3M3.5 12v4c0 1.7 2.7 3 6 3 .8 0 1.5-.1 2.200-.2M15.500 8v2.300"/><ellipse cx="15.500" cy="15" rx="5" ry="2.700"/><path d="M10.500 15v3c0 1.500 2.200 2.700 5 2.700s5-1.200 5-2.700v-3"/></g></symbol>
+<symbol id="i-shelf" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="4" height="15" rx="1" style="fill:currentColor;fill-opacity:.14"/><rect x="9.5" y="6" width="4" height="13" rx="1"/><path d="m15.2 6.8 3.7-1 3 13.2-3.7.9z"/><path d="M2.5 20.5h19"/></g></symbol>
 <symbol id="i-back" viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </defs></svg>`);
 bnRender();
@@ -8901,12 +8972,348 @@ $('#vocabBody').addEventListener('change', ev=>{
 function vocBack(){ if (VV.view==='home') return false; VV.view = VV.view==='cards' || VV.view==='quiz' ? (VV.back || 'home') : 'home'; renderVocab(); return true; }
 
 /* =====================================================================
+   V2 27 — BIBLIOTHÈQUE PDF / DOC / DOCX + LISEUSE
+   Android : import par le sélecteur de fichiers, conversion DOC/DOCX et
+   rendu des pages PDF par l'appli (PdfRenderer, hors du fil principal),
+   servies sous /biblio/<id>/<page>?w=<largeur>.
+   Données (liste, progression, signets) dans store.d.biblio → incluses
+   dans la sauvegarde Takbira. Les fichiers restent sur l'appareil.
+   Réglages repris : thème (Contraste), Serein (aucune animation),
+   grandes zones de toucher, mode enfant 🧒 (import/suppression masqués).
+   ===================================================================== */
+const BBD = () => dflt('biblio', {items:{}, sort:'recent', filter:'all', look:{theme:'auto', fs:1, lh:1.6, dim:0, fit:'width'}});
+const BB_ST = {todo:['📘','À lire'], cur:['📖','En cours'], done:['✅','Terminé'], redo:['🔁','À revoir']};
+const BB_FMT = {pdf:'PDF', docx:'DOCX', doc:'DOC'};
+const BB_THEMES = [['clair','Clair'],['sepia','Sépia'],['sombre','Sombre'],['contraste','Contraste élevé']];
+const BB = {q:'', present:null, busy:0, msgs:[], R:null};
+const bbNative = () => !!(window.Android && typeof Android.bibPick==='function');
+const bbKid = () => { try{ return !!(VDD().kid||{}).on; }catch(e){ return false; } };
+const bbCalm = () => !!S.calm || document.documentElement.dataset.fx==='none';
+const bbPct = it => { const t = it.total||0; if (!t) return 0; return Math.round(t<=1 ? 100 : (it.page||0)/(t-1)*100); };
+function bbLook(){ const L = BBD().look; L.theme = L.theme || 'auto'; return L; }
+function bbTheme(){
+  const t = bbLook().theme;
+  if (t!=='auto') return t;
+  if (S.theme==='contraste') return 'contraste';
+  return isLight() ? 'clair' : 'sombre';
+}
+function bbStatus(it){
+  if (it.stM) return it.st || 'todo';
+  if (!it.opened) return 'todo';
+  return it.total && it.page>=it.total-1 ? 'done' : 'cur';
+}
+function bbRefreshPresent(){
+  BB.present = null;
+  if (!bbNative()) return;
+  try{ BB.present = new Set(JSON.parse(Android.bibPresent(JSON.stringify(Object.keys(BBD().items))) || '[]')); }catch(e){ BB.present = null; }
+}
+const bbMissing = it => BB.present ? !BB.present.has(it.id) : !bbNative();
+
+function renderBiblio(){
+  const box = $('#biblioBody'); if (!box) return;
+  const D = BBD(), kid = bbKid(), nat = bbNative();
+  if (BB.present===null) bbRefreshPresent();
+  const all = Object.values(D.items);
+  const cnt = {all:all.length}; all.forEach(it=>{ const s = bbStatus(it); cnt[s] = (cnt[s]||0)+1; });
+  const q = BB.q.trim().toLowerCase();
+  let list = all.filter(it=>(D.filter==='all' || bbStatus(it)===D.filter) && (!q || (it.title||'').toLowerCase().includes(q)));
+  const by = {recent:(a,b)=>(b.opened||b.added||0)-(a.opened||a.added||0), added:(a,b)=>(b.added||0)-(a.added||0),
+    title:(a,b)=>(a.title||'').localeCompare(b.title||'', 'fr', {sensitivity:'base'}), prog:(a,b)=>bbPct(b)-bbPct(a)}[D.sort] || ((a,b)=>0);
+  list.sort(by);
+  box.innerHTML = `
+  <div class="exhead"><h2>📚 Bibliothèque</h2><p class="muted">Tes PDF et documents Word, à lire comme sur une liseuse.</p></div>
+  ${!nat ? `<div class="card bbnote">📱 L'import et la lecture des PDF et documents Word sont disponibles dans l'appli Android de Takbira.${all.length ? ` Ta liste (${all.length} document${all.length>1?'s':''}) est gardée avec ta sauvegarde.` : ''}</div>` : ''}
+  ${kid ? `<div class="card bbnote">🧒 Mode enfant actif : l'ajout et la suppression de documents sont masqués.</div>` : ''}
+  <div class="bbtools">
+    ${nat && !kid ? `<button class="btn gold" data-bb="add" ${BB.busy ? 'disabled' : ''}>${BB.busy ? '⏳ Import en cours…' : '➕ Ajouter PDF, DOC ou DOCX'}</button>` : ''}
+    <input type="search" id="bbQ" class="bbq" placeholder="🔎 Rechercher un titre" value="${esc(BB.q)}" aria-label="Rechercher dans la bibliothèque">
+  </div>
+  <div class="vdchips" role="tablist" aria-label="Filtrer par statut">
+    ${[['all','Tous'], ...Object.entries(BB_ST).map(([k,v])=>[k, v[0]+' '+v[1]])].map(([k,t])=>`<button class="vdchip ${D.filter===k?'on':''}" data-bbf="${k}" role="tab" aria-selected="${D.filter===k}">${t}<small>${cnt[k]||0}</small></button>`).join('')}
+  </div>
+  <div class="bbsort"><span class="muted">Trier :</span><div class="seg">${[['recent','Récents'],['added','Ajout'],['title','Titre'],['prog','Progression']].map(([k,t])=>`<button data-bbs="${k}" class="${D.sort===k?'on':''}">${t}</button>`).join('')}</div></div>
+  <div class="bblist">
+  ${list.length ? list.map(it=>{
+    const st = bbStatus(it), p = bbPct(it), miss = bbMissing(it);
+    const where = it.fmt==='pdf' ? `Page ${Math.min((it.page||0)+1, it.total||1)} / ${it.total||'?'}` : (it.total ? `Page ${(it.page||0)+1} / ${it.total}` : 'Pas encore ouvert');
+    return `<div class="bbitem${miss ? ' miss' : ''}">
+      <button class="bbopen" data-bbo="${it.id}" aria-label="Ouvrir ${esc(it.title)}">
+        <span class="bbfmt bbf-${it.fmt}">${BB_FMT[it.fmt]||'?'}</span>
+        <span class="bbtx"><b>${esc(it.title)}</b>
+          <small>${miss ? '📂 Fichier à réimporter' : `${where} · ${p} %`}${it.partial ? ' · ⚠️ converti partiellement' : ''}${(it.marks||[]).length ? ` · 🔖 ${it.marks.length}` : ''}</small>
+          <span class="bprog"><i style="width:${p}%"></i></span></span>
+      </button>
+      <button class="bbst" data-bbm="${it.id}" aria-label="Statut et options : ${BB_ST[st][1]}">${BB_ST[st][0]}<small>${BB_ST[st][1]}</small></button>
+    </div>`; }).join('') : `<div class="card vdempty"><div style="font-size:2rem">📚</div><p class="muted">${all.length ? 'Aucun document ne correspond.' : (nat && !kid ? 'Ta bibliothèque est vide. Ajoute un PDF ou un document Word pour commencer.' : 'Ta bibliothèque est vide.')}</p></div>`}
+  </div>
+  ${nat && all.length ? `<p class="muted bbfoot">🔒 Les fichiers restent sur ton appareil. La sauvegarde de Takbira garde la liste, la progression et les signets : après un changement d'appareil, réimporte le même fichier pour tout retrouver.</p>` : ''}`;
+}
+document.addEventListener('input', e=>{
+  if (e.target.id!=='bbQ') return;
+  BB.q = e.target.value; const pos = e.target.selectionStart;
+  clearTimeout(BB.qt); BB.qt = setTimeout(()=>{ renderBiblio(); const i = $('#bbQ'); if (i){ i.focus(); try{ i.setSelectionRange(pos, pos); }catch(_){} } }, 180);
+});
+document.addEventListener('click', e=>{
+  if (!e.target.closest('#biblioBody')) return;
+  const D = BBD();
+  const f = e.target.closest('[data-bbf]'); if (f){ D.filter = f.dataset.bbf; store.save(); renderBiblio(); return; }
+  const s = e.target.closest('[data-bbs]'); if (s){ D.sort = s.dataset.bbs; store.save(); renderBiblio(); return; }
+  if (e.target.closest('[data-bb="add"]')){ bbPick(); return; }
+  const o = e.target.closest('[data-bbo]'); if (o){ const it = D.items[o.dataset.bbo]; if (!it) return;
+    if (bbMissing(it)){ if (bbNative() && !bbKid()) confirmBox('Fichier à réimporter', `« ${it.title} » n'est pas sur cet appareil (sauvegarde restaurée ?). Choisis le même fichier : ta progression et tes signets seront retrouvés.`, bbPick); else toast('📂 Ce fichier n\'est pas sur cet appareil'); return; }
+    bbOpen(it.id); return; }
+  const m = e.target.closest('[data-bbm]'); if (m) bbMenu(m.dataset.bbm);
+});
+function bbPick(){
+  if (!bbNative()){ toast('Disponible dans l\'appli Android'); return; }
+  if (bbKid()){ toast('🧒 Mode enfant : ajout désactivé'); return; }
+  try{ Android.bibPick(); }catch(e){ toast('Sélecteur de fichiers indisponible'); }
+}
+/* Réponses de l'appli Android (import en arrière-plan) */
+window.__bib = function(raw){
+  let m; try{ m = typeof raw==='string' ? JSON.parse(raw) : raw; }catch(e){ return; }
+  const D = BBD();
+  if (m.ev==='nopicker'){ toast('Aucun gestionnaire de fichiers trouvé sur l\'appareil'); return; }
+  if (m.ev==='cancel') return;
+  if (m.ev==='busy'){ BB.busy = m.n||1; BB.msgs = []; toast(`⏳ Import de ${BB.busy} fichier${BB.busy>1?'s':''}…`); try{ renderBiblio(); }catch(_){} return; }
+  if (m.ev==='item'){
+    const name = String(m.name||'Document');
+    if (m.err){ BB.msgs.push(['❌', name, m.err]); return; }
+    const old = D.items[m.id];
+    const title = old ? old.title : name.replace(/\.(pdf|docx?|)$/i, '').replace(/[_]+/g, ' ').trim() || 'Document';
+    const it = D.items[m.id] = Object.assign(old || {id:m.id, title, added:Date.now(), page:0, marks:[], st:'todo', stM:false}, {
+      fmt:m.fmt, size:m.size||0, partial:!!m.partial, notes:m.notes||[]});
+    if (m.fmt==='pdf'){ it.total = m.pages||0; it.ratio = m.ratio||1.414; }
+    BB.msgs.push(old ? ['♻️', title, 'déjà dans la bibliothèque : fichier retrouvé, progression et signets conservés.'] :
+      m.partial ? ['⚠️', title, 'converti partiellement : ' + (m.notes||[]).join(' ; ') + '.'] : ['✅', title, 'ajouté.']);
+    store.save(); return;
+  }
+  if (m.ev==='done'){
+    BB.busy = 0; bbRefreshPresent(); try{ renderBiblio(); }catch(_){}
+    const msgs = BB.msgs; BB.msgs = [];
+    if (msgs.length===1 && msgs[0][0]==='✅'){ toast('📚 « ' + msgs[0][1] + ' » ajouté'); return; }
+    if (msgs.length) openGen('📚 Import', `<div class="bbmsgs">${msgs.map(([i,t,x])=>`<p><span>${i}</span> <b>${esc(t)}</b> : ${esc(x)}</p>`).join('')}</div>
+      ${msgs.some(x=>x[0]==='⚠️') ? '<p class="muted" style="font-size:.82rem;margin-top:8px">Pour une mise en page fidèle, enregistre le document en PDF depuis Word ou Google Docs, puis importe ce PDF.</p>' : ''}
+      <button class="btn gold" data-close style="width:100%;justify-content:center;margin-top:12px">OK</button>`, e=>{ if (e.target.closest('[data-close]')) closeSheets(); });
+  }
+};
+function bbMenu(id){
+  const D = BBD(), it = D.items[id]; if (!it) return;
+  const st = bbStatus(it), kid = bbKid();
+  openGen(it.title, `
+    <p class="muted" style="font-size:.84rem;margin-bottom:10px">${BB_FMT[it.fmt]} · ${it.size ? (it.size/1048576).toFixed(1).replace('.', ',')+' Mo · ' : ''}${bbPct(it)} % lu${it.partial ? `<br>⚠️ Converti partiellement : ${esc((it.notes||[]).join(' ; '))}` : ''}</p>
+    <div class="field"><label>Statut</label><div class="seg">${Object.entries(BB_ST).map(([k,v])=>`<button data-bbx="st:${k}" class="${st===k?'on':''}">${v[0]} ${v[1]}</button>`).join('')}</div>
+    ${it.stM ? '<button class="btn ghost" data-bbx="auto" style="margin-top:8px">↺ Statut automatique</button>' : '<small class="muted" style="display:block;margin-top:6px">Le statut suit ta lecture tant que tu ne le choisis pas toi-même.</small>'}</div>
+    <div class="sgroup">
+      <button class="srow" data-bbx="open"><span style="width:28px;text-align:center">📖</span><b style="font-weight:500">${it.opened ? 'Reprendre la lecture' : 'Commencer la lecture'}</b></button>
+      ${(it.marks||[]).length ? `<button class="srow" data-bbx="marks"><span style="width:28px;text-align:center">🔖</span><b style="font-weight:500">Signets (${it.marks.length})</b></button>` : ''}
+      <button class="srow" data-bbx="ren"><span style="width:28px;text-align:center">✏️</span><b style="font-weight:500">Renommer</b></button>
+      ${it.page ? `<button class="srow" data-bbx="restart"><span style="width:28px;text-align:center">⏮</span><b style="font-weight:500">Recommencer au début</b></button>` : ''}
+      ${kid ? '' : `<button class="srow" data-bbx="del" style="color:var(--ko)"><span style="width:28px;text-align:center">🗑</span><b style="font-weight:500">Supprimer de la bibliothèque</b></button>`}
+    </div>`, e=>{
+    const b = e.target.closest('[data-bbx]'); if (!b) return;
+    const a = b.dataset.bbx;
+    if (a.startsWith('st:')){ it.st = a.slice(3); it.stM = true; store.save(); closeSheets(); renderBiblio(); toast(BB_ST[it.st].join(' ')); return; }
+    if (a==='auto'){ it.stM = false; store.save(); closeSheets(); renderBiblio(); return; }
+    if (a==='open'){ closeSheets(); if (bbMissing(it)) toast('📂 Fichier à réimporter'); else bbOpen(id); return; }
+    if (a==='marks'){ closeSheets(); if (bbMissing(it)) toast('📂 Fichier à réimporter'); else bbOpen(id, true); return; }
+    if (a==='restart'){ it.page = 0; it.frac = 0; it.stM = false; store.save(); closeSheets(); renderBiblio(); return; }
+    if (a==='ren'){ closeSheets(); setTimeout(()=>{ const t = prompt('Nouveau titre', it.title); if (t && t.trim()){ it.title = t.trim().slice(0, 140); store.save(); renderBiblio(); } }, 50); return; }
+    if (a==='del' && !bbKid()){ closeSheets(); confirmBox('Supprimer ce document ?', `« ${it.title} » sera retiré de la bibliothèque et effacé de l'appareil, avec sa progression et ses signets.`, ()=>{
+      try{ if (bbNative()) Android.bibDelete(id); }catch(_){}
+      delete D.items[id]; store.save(); bbRefreshPresent(); renderBiblio(); toast('🗑 Document supprimé'); }); }
+  });
+}
+
+/* ------------------------------ Liseuse ------------------------------ */
+function bbOpen(id, showMarks){
+  const it = BBD().items[id]; if (!it) return;
+  bbClose(true);
+  it.opened = Date.now(); store.save();
+  const R = BB.R = {id, it, bars:true, text:null, pages:it.total||0, page:it.page||0};
+  const el = document.createElement('div');
+  el.id = 'bbR'; el.className = 'bbR bbt-' + bbTheme(); el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Liseuse : ' + it.title);
+  el.innerHTML = `
+    <div class="bbtop"><button data-bbr="close" aria-label="Fermer la liseuse">${icon('back')}</button><b class="bbtt">${esc(it.title)}</b>
+      <button data-bbr="mark" aria-label="Ajouter un signet sur cette page">🔖</button><button data-bbr="marks" aria-label="Voir les signets">☰</button><button data-bbr="look" aria-label="Affichage">Aa</button></div>
+    <div class="bbstage" id="bbStage" aria-live="polite"></div>
+    <div class="bbdim" style="opacity:${bbLook().dim||0}"></div>
+    <div class="bbbot"><button data-bbr="prev" aria-label="Page précédente">‹</button>
+      <div class="bbpos"><input type="range" id="bbRange" min="1" max="1" value="1" aria-label="Aller à la page"><small id="bbInfo"></small></div>
+      <button data-bbr="next" aria-label="Page suivante">›</button></div>`;
+  document.body.appendChild(el);
+  document.documentElement.classList.add('bbopen');
+  el.addEventListener('click', bbReaderClick);
+  $('#bbRange').addEventListener('input', e=>{ bbInfo(+e.target.value-1); });
+  $('#bbRange').addEventListener('change', e=>{ bbGo(+e.target.value-1); });
+  const st = $('#bbStage');
+  st.addEventListener('touchstart', e=>{ const t = e.touches[0]; R.tx = t.clientX; R.ty = t.clientY; R.tt = Date.now(); }, {passive:true});
+  st.addEventListener('touchend', e=>{ const t = e.changedTouches[0]; if (R.tx==null) return; const dx = t.clientX-R.tx, dy = t.clientY-R.ty;
+    if (Math.abs(dx)>60 && Math.abs(dx)>Math.abs(dy)*1.5 && Date.now()-R.tt<600 && !(R.zoom)){ R.swiped = true; bbGo(R.page + (dx<0 ? 1 : -1)); } R.tx = null; }, {passive:true});
+  if (it.fmt==='pdf') bbGo(R.page, true);
+  else bbTextLoad();
+  if (showMarks) setTimeout(bbMarks, 60);
+}
+function bbClose(silent){
+  const R = BB.R; const el = $('#bbR');
+  if (R){ bbSave(); }
+  BB.R = null;
+  if (el) el.remove();
+  document.documentElement.classList.remove('bbopen');
+  window.removeEventListener('resize', bbResize);
+  try{ if (bbNative()) Android.bibClose(); }catch(_){}
+  if (!silent){ try{ renderBiblio(); }catch(_){} }
+}
+function bbSave(){
+  const R = BB.R; if (!R) return;
+  const it = R.it; it.page = R.page; if (R.pages) it.total = R.pages;
+  if (R.text) it.frac = R.pages>1 ? R.page/(R.pages-1) : 0;
+  it.opened = Date.now(); store.save();
+}
+function bbReaderClick(e){
+  const R = BB.R; if (!R) return;
+  const b = e.target.closest('[data-bbr]');
+  if (b){ const a = b.dataset.bbr;
+    if (a==='close') bbClose();
+    else if (a==='prev') bbGo(R.page-1);
+    else if (a==='next') bbGo(R.page+1);
+    else if (a==='mark') bbAddMark();
+    else if (a==='marks') bbMarks();
+    else if (a==='look') bbLookSheet();
+    else if (a==='retry') bbGo(R.page, true);
+    return; }
+  if (!e.target.closest('#bbStage')) return;
+  if (R.swiped){ R.swiped = false; return; }
+  const w = window.innerWidth, x = e.clientX;
+  if (x < w*0.3) bbGo(R.page-1);
+  else if (x > w*0.7) bbGo(R.page+1);
+  else bbBars(!R.bars);
+}
+function bbBars(on){
+  const R = BB.R, el = $('#bbR'); if (!R || !el) return;
+  R.bars = on; el.classList.toggle('nobars', !on);
+}
+function bbInfo(p){
+  const R = BB.R; if (!R) return;
+  const n = R.pages || 1, pct = n<=1 ? 100 : Math.round(p/(n-1)*100);
+  const i = $('#bbInfo'); if (i) i.textContent = `Page ${p+1} / ${R.pages || '…'} · ${pct} %${(R.it.marks||[]).some(m=>m.p===p) ? ' · 🔖' : ''}`;
+}
+function bbGo(p, force){
+  const R = BB.R; if (!R) return;
+  const n = R.pages || 1;
+  p = Math.max(0, Math.min(n-1, p|0));
+  if (p===R.page && !force) { if (p===n-1 && n>1) toast('📕 Dernière page'); return; }
+  R.page = p;
+  const rg = $('#bbRange'); if (rg){ rg.max = n; rg.value = p+1; }
+  bbInfo(p);
+  if (R.it.fmt==='pdf') bbPdfPage(p); else bbTextPage(p);
+  if (!R.it.stM && R.pages && p>=R.pages-1) R.it.st = 'done';
+  clearTimeout(R.sv); R.sv = setTimeout(bbSave, 400);
+}
+function bbPdfW(){ const st = $('#bbStage'); const w = (st ? st.clientWidth : window.innerWidth) * (window.devicePixelRatio||1); return Math.min(2600, Math.max(400, Math.ceil(w/200)*200)); }
+const bbPdfUrl = (id, p) => `/biblio/${id}/${p}?w=${bbPdfW()}`;
+function bbPdfPage(p){
+  const R = BB.R, st = $('#bbStage'); if (!R || !st) return;
+  const fit = bbLook().fit;
+  st.className = 'bbstage pdf fit-' + fit;
+  st.innerHTML = `<div class="bbload">⏳</div><img class="bbimg" alt="Page ${p+1}" decoding="async">`;
+  const img = st.querySelector('img');
+  img.onload = () => { st.querySelector('.bbload')?.remove(); st.scrollTop = 0;
+    if (p+1 < R.pages){ const n = new Image(); n.src = bbPdfUrl(R.id, p+1); } };
+  img.onerror = () => { if (!BB.R || BB.R.page!==p) return; st.innerHTML = `<div class="bberr"><p>Cette page n'a pas pu être affichée.</p><button class="btn gold" data-bbr="retry">Réessayer</button></div>`; };
+  img.src = bbPdfUrl(R.id, p);
+  if (!bbNative()) img.onerror();
+}
+/* DOC / DOCX : texte converti par l'appli, mis en pages par colonnes CSS */
+function bbTextLoad(){
+  const R = BB.R, st = $('#bbStage'); if (!R || !st) return;
+  let d = null; try{ d = JSON.parse(Android.bibText(R.id) || 'null'); }catch(e){}
+  if (!d || !d.p){ st.innerHTML = `<div class="bberr"><p>Ce document n'a pas pu être ouvert. Réimporte-le, ou enregistre-le en PDF.</p></div>`; return; }
+  R.text = d;
+  const html = d.p.map(([lv, t])=>{ const x = esc(t).replace(/\n/g, '<br>');
+    return lv>0 ? `<h${Math.min(lv+2, 6)} class="bbh">${x}</h${Math.min(lv+2, 6)}>` : lv===-1 ? `<p class="bbli">• ${x}</p>` : lv===-2 ? `<p class="bbrow">${x}</p>` : `<p>${x}</p>`; }).join('');
+  st.className = 'bbstage txt';
+  st.innerHTML = `${d.partial ? `<div class="bbwarn">⚠️ Converti partiellement : ${esc((d.notes||[]).join(' ; '))}.</div>` : ''}<div class="bbcols" id="bbCols"><div class="bbtext" id="bbText" dir="auto">${html}</div></div>`;
+  bbTextLayout(R.it.frac||0);
+  window.addEventListener('resize', bbResize);
+}
+function bbResize(){ const R = BB.R; if (!R || !R.text) return; clearTimeout(R.rz); R.rz = setTimeout(()=>bbTextLayout(R.pages>1 ? R.page/(R.pages-1) : 0), 150); }
+function bbTextLayout(frac){
+  const R = BB.R, cols = $('#bbCols'), tx = $('#bbText'); if (!R || !cols || !tx) return;
+  const L = bbLook();
+  tx.style.fontSize = (1.08 * (L.fs||1)) + 'rem'; tx.style.lineHeight = L.lh || 1.6;
+  const w = cols.clientWidth, h = cols.clientHeight;
+  tx.style.height = h + 'px'; tx.style.columnWidth = w + 'px'; tx.style.columnGap = '0px';
+  tx.style.transform = 'translateX(0)';
+  R.pw = w;
+  R.pages = Math.max(1, Math.round(tx.scrollWidth / Math.max(1, w)));
+  R.it.total = R.pages;
+  const p = Math.round((frac||0) * (R.pages-1));
+  R.page = -1; bbGo(p, true);
+}
+function bbTextPage(p){
+  const R = BB.R, tx = $('#bbText'); if (!R || !tx) return;
+  tx.style.transition = bbCalm() ? 'none' : 'transform .25s ease';
+  tx.style.transform = `translateX(${-p * R.pw}px)`;
+}
+function bbAddMark(){
+  const R = BB.R; if (!R) return;
+  const it = R.it; it.marks = it.marks || [];
+  const i = it.marks.findIndex(m=>m.p===R.page);
+  if (i>=0){ it.marks.splice(i, 1); toast('🔖 Signet retiré'); }
+  else { it.marks.push({p:R.page, n:R.pages, at:Date.now(), t:''}); it.marks.sort((a,b)=>a.p-b.p); toast(`🔖 Signet ajouté page ${R.page+1}`); }
+  store.save(); bbInfo(R.page);
+}
+function bbMarks(){
+  const R = BB.R; if (!R) return;
+  const it = R.it, ms = it.marks || [];
+  /* Pour un DOC/DOCX, la mise en pages dépend de la taille du texte : on recalcule la page du signet */
+  const pg = m => R.text && m.n && R.pages && m.n!==R.pages ? Math.round(m.p/Math.max(1, m.n-1)*(R.pages-1)) : m.p;
+  openGen('🔖 Signets', ms.length ? `<div class="sgroup">${ms.map((m,i)=>`<div class="bbmk"><button class="srow" data-bbk="go:${i}"><span style="width:28px;text-align:center">🔖</span><b style="font-weight:500">Page ${pg(m)+1}${m.t ? ' · ' + esc(m.t) : ''}</b><small class="muted" style="margin-left:auto">${new Date(m.at).toLocaleDateString('fr-FR')}</small></button>
+      <button class="btn ghost" data-bbk="name:${i}" aria-label="Nommer ce signet">✏️</button><button class="btn ghost" data-bbk="del:${i}" aria-label="Retirer ce signet">✕</button></div>`).join('')}</div>`
+    : `<p class="muted">Aucun signet. Touche 🔖 en haut de la liseuse pour marquer la page en cours.</p>`, e=>{
+    const b = e.target.closest('[data-bbk]'); if (!b) return;
+    const [a, k] = b.dataset.bbk.split(':'); const m = ms[+k]; if (!m) return;
+    if (a==='go'){ closeSheets(); bbGo(pg(m)); }
+    if (a==='del'){ ms.splice(+k, 1); store.save(); closeSheets(); bbMarks(); bbInfo(R.page); }
+    if (a==='name'){ closeSheets(); setTimeout(()=>{ const t = prompt('Nom du signet', m.t||''); if (t!==null){ m.t = t.trim().slice(0, 80); store.save(); } bbMarks(); }, 50); }
+  });
+}
+function bbLookSheet(){
+  const R = BB.R; if (!R) return;
+  const L = bbLook(), isTxt = !!R.text;
+  openGen('Affichage', `
+    <div class="field"><label>Fond de page</label><div class="seg" style="flex-wrap:wrap">${[['auto','Auto (thème Takbira)'], ...BB_THEMES].map(([k,t])=>`<button data-bbl="th:${k}" class="${L.theme===k?'on':''}">${t}</button>`).join('')}</div></div>
+    ${isTxt ? `<div class="field"><label>Taille du texte</label><div class="seg">${[[.9,'A−'],[1,'A'],[1.2,'A+'],[1.45,'A++']].map(([v,t])=>`<button data-bbl="fs:${v}" class="${(L.fs||1)==v?'on':''}">${t}</button>`).join('')}</div></div>
+    <div class="field"><label>Interligne</label><div class="seg">${[[1.4,'Serré'],[1.6,'Normal'],[1.9,'Aéré']].map(([v,t])=>`<button data-bbl="lh:${v}" class="${(L.lh||1.6)==v?'on':''}">${t}</button>`).join('')}</div></div>`
+    : `<div class="field"><label>Cadrage</label><div class="seg">${[['width','Pleine largeur'],['page','Page entière']].map(([k,t])=>`<button data-bbl="fit:${k}" class="${L.fit===k?'on':''}">${t}</button>`).join('')}</div></div>`}
+    <div class="field"><label>Confort des yeux (atténuer la luminosité)</label><div class="seg">${[[0,'Aucun'],[.15,'Léger'],[.3,'Moyen'],[.45,'Fort']].map(([v,t])=>`<button data-bbl="dim:${v}" class="${(L.dim||0)==v?'on':''}">${t}</button>`).join('')}</div></div>
+    <small class="muted" style="display:block">Touche le centre de la page pour masquer ou afficher les barres, à gauche ou à droite pour tourner la page.${bbCalm() ? ' 🌙 Serein est actif : aucune animation.' : ''}</small>`, e=>{
+    const b = e.target.closest('[data-bbl]'); if (!b) return;
+    const [k, v] = b.dataset.bbl.split(':');
+    if (k==='th') L.theme = v; else if (k==='fit') L.fit = v; else L[k] = +v;
+    store.save();
+    const el = $('#bbR'); if (el){ el.className = 'bbR bbt-' + bbTheme() + (R.bars ? '' : ' nobars'); el.querySelector('.bbdim').style.opacity = L.dim||0; }
+    if (k==='fs' || k==='lh') bbTextLayout(R.pages>1 ? R.page/(R.pages-1) : 0);
+    if (k==='fit') bbPdfPage(R.page);
+    $$('#gBody [data-bbl^="'+k+':"]').forEach(x=>x.classList.toggle('on', x===b));
+  });
+}
+document.addEventListener('keydown', e=>{
+  const R = BB.R; if (!R || e.target.closest('input,textarea,select') || $('.sheet.on')) return;
+  if (e.key==='ArrowRight' || e.key==='PageDown' || e.key===' '){ e.preventDefault(); bbGo(R.page+1); }
+  else if (e.key==='ArrowLeft' || e.key==='PageUp'){ e.preventDefault(); bbGo(R.page-1); }
+  else if (e.key==='Escape'){ e.preventDefault(); bbClose(); }
+});
+document.addEventListener('visibilitychange', ()=>{ if (document.hidden) bbSave(); });
+
+/* =====================================================================
    NAVIGATION + DÉMARRAGE
    ===================================================================== */
-const VIEWS = ['home','explore','recit','tafsir','invoc','vocab','tasbih','zakat','hajj','jeux','pray','learn','adhkar','asma','hadith','hdj','arabe','ecr','notes','stats','settings','quiz','review','pl','lire','video'];
+const VIEWS = ['home','explore','recit','tafsir','invoc','vocab','tasbih','zakat','hajj','jeux','pray','learn','adhkar','asma','hadith','hdj','arabe','ecr','notes','stats','settings','quiz','review','pl','lire','video','biblio'];
 /* V2 25 : chaque onglet garde sa position de lecture ; retoucher l'onglet ouvert remonte en haut */
 const SCRM = {};
-const SCR_KEEP = new Set(['learn','explore','hadith','asma','adhkar','invoc','vocab','tafsir','video','notes','pl','jeux','lire','arabe','ecr']);
+const SCR_KEEP = new Set(['biblio','learn','explore','hadith','asma','adhkar','invoc','vocab','tafsir','video','notes','pl','jeux','lire','arabe','ecr']);
 function scrollNow(y){ try{ window.scrollTo({top:y, behavior:'instant'}); }catch(e){ const r = document.documentElement, b = r.style.scrollBehavior; r.style.scrollBehavior = 'auto'; window.scrollTo(0, y); r.style.scrollBehavior = b; } }
 function showTab(t){
   const prevV = VIEWS.find(v=>{ const el = document.getElementById('v-'+v); return el && !el.classList.contains('hidden'); });
@@ -8919,6 +9326,7 @@ function showTab(t){
   if (t==='pl') renderPl();
   if (t==='lire') renderLire();
   if (t==='video') renderVideo(); else { try{ vdLeave(); }catch(e){} }
+  if (t==='biblio'){ BB.present = null; renderBiblio(); } else if (BB.R) bbClose(true);
   $('#tabs button.on')?.scrollIntoView({inline:'nearest', block:'nearest'});
   audioStop();
   if (t==='home') renderHome();
@@ -9098,6 +9506,7 @@ function introFX(){
 window.iqraBack = function(){
   try{ if (NSIDE.open && !nSideWide()){ nSideSet(false); return true; } }catch(e){}
   if ($('.sheet.on')){ closeSheets(); return true; }
+  if (BB.R){ bbClose(); return true; }
   const vis = $('.view:not(.hidden)')?.id;
   FX.nav = {k:'back'}; clearTimeout(FX.t); FX.t = setTimeout(()=>{ FX.nav = null; }, 150);
   if (vis==='v-notes'){
@@ -9115,7 +9524,7 @@ window.iqraBack = function(){
   if (vis==='v-quiz'){ showTab('learn'); return true; }
   if (vis==='v-lire' && LV.screen!=='home'){ clearInterval(LV.cd); try{ clearInterval(LRUN.ti); }catch(_){} LV.screen = 'home'; LRUN = null; renderLire(); return true; }
   if (vis==='v-video' && VD.view==='play'){ vdStop(); VD.view = 'lib'; renderVideo(); return true; }
-  if (vis && vis!=='v-home'){ const up = IS_TV ? 'home' : ({adhkar:'pray', settings:'stats', asma:'explore', hadith:'explore', hdj:'hadith', arabe:'explore', ecr:'explore', notes:'explore', recit:'explore', tafsir:'explore', invoc:'explore', vocab:'explore', tasbih:'explore', zakat:'explore', hajj:'explore', jeux:'explore', lire:'explore', video:'explore', pl:(PLV.from && PLV.from!=='pl' ? PLV.from : 'explore')})[vis.slice(2)] || 'home'; showTab(up); return true; }
+  if (vis && vis!=='v-home'){ const up = IS_TV ? 'home' : ({adhkar:'pray', settings:'stats', asma:'explore', hadith:'explore', hdj:'hadith', arabe:'explore', ecr:'explore', notes:'explore', recit:'explore', tafsir:'explore', invoc:'explore', vocab:'explore', tasbih:'explore', zakat:'explore', hajj:'explore', jeux:'explore', lire:'explore', video:'explore', biblio:'explore', pl:(PLV.from && PLV.from!=='pl' ? PLV.from : 'explore')})[vis.slice(2)] || 'home'; showTab(up); return true; }
   FX.nav = null; return false;
 };
 
@@ -11998,7 +12407,7 @@ function vdKidSheet(){
     <div class="field"><label>Âge</label><div class="seg" id="vdKidAge">${['p','e','g'].map(a=>`<button data-vka="${a}" class="${(k.max||'e')===a ? 'on' : ''}">${VD_AGES[a][0]}</button>`).join('')}</div>
       <small class="muted" id="vdKidAgeT" style="display:block;margin-top:6px">${esc(VD_AGES[k.max||'e'][1])}</small></div>
     <div class="switch" style="margin-bottom:12px"><div><b>🌙 Serein</b><br><small class="muted">Couper toutes les animations de Takbira.</small></div><input type="checkbox" id="vdKidCalm" ${S.calm ? 'checked' : ''}></div>
-    <small class="muted" style="display:block;margin-bottom:12px">Seules les vidéos qui ont un repère d'âge s'affichent : celles de Qabas Anime en ont un. Pour les tiennes : ⋮ › « 🏷 Repères ». Le mode enfant concerne l'écran Vidéos.</small>
+    <small class="muted" style="display:block;margin-bottom:12px">Seules les vidéos qui ont un repère d'âge s'affichent : celles de Qabas Anime en ont un. Pour les tiennes : ⋮ › « 🏷 Repères ». Le mode enfant concerne l'écran Vidéos ; dans la Bibliothèque, il masque l'ajout et la suppression de documents.</small>
     <button class="btn gold" data-vka="on" style="width:100%;justify-content:center">Activer le mode enfant</button>`, e=>{
     const b = e.target.closest('[data-vka]'); if (!b) return;
     const a = b.dataset.vka;
