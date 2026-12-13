@@ -17,7 +17,7 @@ android {
         targetSdk = 35
         // Le numéro augmente à chaque compilation GitHub (obligatoire pour le Play Store)
         versionCode = 28000 + (System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 0)
-        versionName = "V2 26.02.00"
+        versionName = "V2 26.03.00"
 
         // --- V2 15 : scellé, bêtas qui expirent, marquage par testeur ---
         // Le sel du scellé est coupé en deux moitiés (S1 xor S2) pour ne pas apparaître tel quel dans l'APK.

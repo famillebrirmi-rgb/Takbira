@@ -1,4 +1,4 @@
-## Nouveautés de la prochaine version — 📚 Bibliothèque PDF et liseuse (Android)
+## V2 26.03.00 — 📚 Bibliothèque PDF et liseuse (Android)
 
 - **Nouvel écran « 📚 Bibliothèque »** (Explorer › Bibliothèque) : ajoute tes **PDF**, **DOCX** et **DOC** avec le sélecteur de fichiers d'Android. Chaque document affiche son titre, son format, sa progression (page X / Y et %) et son statut : 📘 À lire, 📖 En cours, ✅ Terminé, 🔁 À revoir. Recherche, tri (récents, ajout, titre, progression) et suppression.
 - **Liseuse façon Kindle** : fonds Clair, Sépia, Sombre et Contraste élevé ; tap au centre pour masquer ou afficher les barres, tap à gauche ou à droite (ou glisser, ou boutons ‹ ›) pour tourner la page ; curseur de page, reprise automatique à la dernière page lue, **signets** nommables, confort des yeux (luminosité atténuée), taille du texte et interligne pour les documents Word.

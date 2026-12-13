@@ -1823,7 +1823,7 @@ if (window.Android){
 /* =====================================================================
    Takbira — Le Coran en phonétique française
    ===================================================================== */
-const VERSION = 'V2 26.02.00';
+const VERSION = 'V2 26.03.00';
 const QC  = 'https://api.quran.com/api/v4';
 const AQ  = 'https://api.alquran.cloud/v1';
 const WBW = 'https://audio.qurancdn.com/';
@@ -12258,7 +12258,7 @@ function vdCatOff(col){
   });
 }
 /* =====================================================================
-   V2 26.02.00 — Vidéos pour toute la famille : reprise, « Suivant »,
+   V2 26.03.00 — Vidéos pour toute la famille : reprise, « Suivant »,
    filtres d'état, repères (âge, format, langues), mode enfant, révision,
    partage propre, propositions, parcours, économie de données
    ===================================================================== */
@@ -13230,7 +13230,7 @@ function vdRestore(txt){
 }
 
 try{ vdCatSync(); }catch(e){}
-/* V2 26.02.00 — au démarrage : copie de sécurité d'avant la mise à jour, réseau, liens Takbira */
+/* V2 26.03.00 — au démarrage : copie de sécurité d'avant la mise à jour, réseau, liens Takbira */
 (async function tbSafeSnap(){
   try{
     const prev = store.d.appVer || '', raw = window.__TB_RAW;
