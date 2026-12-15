@@ -24,7 +24,9 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - uses: android-actions/setup-android@v3
+      # Le SDK Android est déjà installé sur les machines GitHub : on accepte seulement les licences
+      - name: Accepter les licences du SDK Android
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
 
       # Le dépôt n'a pas de « gradlew » : on installe Gradle 8.9 (compatible avec le plugin Android 8.7.3)
       - uses: gradle/actions/setup-gradle@v4
